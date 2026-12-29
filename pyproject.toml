@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-hx-minimax-h3"
+description = "HX MiniMax H3 nodes for ComfyUI: reference-to-video conditioning, one-click comic creation tools and llama-cpp model loader (V1 + V3 hybrid)."
+version = "0.10.15"
+license = { file = "LICENSE" }
+dependencies = []
+requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3"
+Homepage = "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3"
+Documentation = "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3#readme"
+
+[tool.comfy]
+PublisherId = "xiaobaijun9527"
+DisplayName = "ComfyUI-HX-MiniMax-H3"
+Icon = "icon.png"
+# 注意：不要再写 web = "js"。__init__.py 已用 WEB_DIRECTORY 注册 js 目录，
+# 两处同时写会让 EXTENSION_WEB_DIRS 出现两个同路径条目，前端把每个 JS 引入两遍。
