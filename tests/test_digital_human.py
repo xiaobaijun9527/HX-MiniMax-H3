@@ -231,7 +231,7 @@ class DigitalHumanPanelTest(unittest.TestCase):
         self.assertIn("if (e0 > s0 && t >= e0 - 0.02)", self.src)
 
     def test_waveform_drag_uses_mouse_events(self):
-        """波形拖拽沿用 XB「音频切片V1」那套 mousedown + window mousemove/mouseup。"""
+        """波形拖拽沿用 HX「音频切片V1」那套 mousedown + window mousemove/mouseup。"""
         self.assertIn('cv.addEventListener("mousedown"', self.src)
         self.assertIn('window.addEventListener("mousemove"', self.src)
         self.assertIn('window.addEventListener("mouseup"', self.src)

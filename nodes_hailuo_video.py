@@ -1,7 +1,7 @@
 """
 HX MiniMax H3 — 海螺H3视频参数节点
 ====================================
-从 XB_ToolBox 的 XB_HailuoH3VideoParams 搬运，去掉帧率设置与输出端口。
+从 HX_ToolBox 的 HX_HailuoH3VideoParams 搬运，去掉帧率设置与输出端口。
 分辨率公式复刻官方 ResolutionSelector（MP×1024² → sqrt → round/multiple）。
 时间调节（步长 0.5 秒），帧数按 MiniMax H3 固定 24fps 自动推算。
 duration 与「剧本与镜头处理器」的 segment_duration 通过前端 JS 双向联动。

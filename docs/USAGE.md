@@ -749,7 +749,7 @@ def encode_tiled(self, x, **kwargs):
 
 ### MiniMax skill 加载
 
-`HX - ✨ MiniMax-skill加载` 优先从 `Z:\AI_work\ComfyUI\custom_nodes\ComfyUI-HX-MiniMax-H3\skills\hx\` 读取 `.md` 或 `.txt` 文件；该目录不可用时回退到插件内置的 `skills/hx/`。节点输出完整文本，将「系统提示词」接到 `XB-llama - 💬 指令推理` 的 `system_prompt` 输入即可。下拉列表就是该目录里实际的 `.md/.txt` 文件（与「人物替换 / 视频编辑」两个节点共用同一个目录），修改已有文件后重新运行会读取新内容，新增文件需要重启 ComfyUI 刷新下拉列表。
+`HX - ✨ MiniMax-skill加载` 优先从 `Z:\AI_work\ComfyUI\custom_nodes\ComfyUI-HX-MiniMax-H3\skills\hx\` 读取 `.md` 或 `.txt` 文件；该目录不可用时回退到插件内置的 `skills/hx/`。节点输出完整文本，将「系统提示词」接到 `HX-llama - 💬 指令推理` 的 `system_prompt` 输入即可。下拉列表就是该目录里实际的 `.md/.txt` 文件（与「人物替换 / 视频编辑」两个节点共用同一个目录），修改已有文件后重新运行会读取新内容，新增文件需要重启 ComfyUI 刷新下拉列表。
 
 ---
 

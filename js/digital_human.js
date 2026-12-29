@@ -1257,7 +1257,7 @@ function buildAudioBlock(node) {
         try { node.__hxUpdateDisplay?.(); } catch (_) {}
     };
 
-    // ── 交互：沿用 XB「音频切片V1」那套 mousedown + window mousemove/mouseup ──
+    // ── 交互：沿用 HX「音频切片V1」那套 mousedown + window mousemove/mouseup ──
     //   坐标必须换算回「画布内部坐标系」：ComfyUI 会给节点套缩放 transform，
     //   getBoundingClientRect() 拿到的是屏幕尺寸，直接当画布坐标用就会和画面错位。
     const toCanvasX = (clientX) => {

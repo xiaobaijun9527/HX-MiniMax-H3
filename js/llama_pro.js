@@ -1,7 +1,7 @@
 import { app } from "../../scripts/app.js";
 
 // ============================================================
-// XB_LlamaModelLoaderPro — 高级选项折叠 UI
+// HX_LlamaModelLoaderPro — 高级选项折叠 UI
 //   完全参照 MiniMax H3 Easy 的 widget.type="hidden" 模式
 // ============================================================
 
@@ -29,16 +29,16 @@ function setWidgetOption(w, key, val) {
 
 function getWidgetRowHeight(node, widget) {
     if (!widget) return 26;
-    if (widget.__xbRowHeight > 0) return widget.__xbRowHeight;
+    if (widget.__hxRowHeight > 0) return widget.__hxRowHeight;
     const fn = widget.computeSize;
     try {
         const w = Math.max(80, Number(node?.size?.[0]) || 220);
         const sz = fn?.call(widget, w);
         const h = Number(sz?.[1]);
-        if (h > 0) { widget.__xbRowHeight = h; return h; }
+        if (h > 0) { widget.__hxRowHeight = h; return h; }
     } catch (_) {}
     const h = Number(widget.computedHeight) > 0 ? Number(widget.computedHeight) : 26;
-    widget.__xbRowHeight = h;
+    widget.__hxRowHeight = h;
     return h;
 }
 
@@ -47,13 +47,13 @@ function getWidgetRowHeight(node, widget) {
 function hideConditionalWidget(widget) {
     if (!widget) return false;
     if (widget.type === "hidden" && widget.hidden === true) return false;
-    if (!Object.prototype.hasOwnProperty.call(widget, "__xbOrigType")) {
-        widget.__xbOrigType = widget.type;
-        widget.__xbOrigComputeSize = widget.computeSize;
-        widget.__xbOrigHidden = widget.hidden;
-        widget.__xbOrigComputedHeight = widget.computedHeight;
-        widget.__xbOrigOptionsHidden = widget.options?.hidden;
-        widget.__xbOrigOptionsCanvasOnly = widget.options?.canvasOnly;
+    if (!Object.prototype.hasOwnProperty.call(widget, "__hxOrigType")) {
+        widget.__hxOrigType = widget.type;
+        widget.__hxOrigComputeSize = widget.computeSize;
+        widget.__hxOrigHidden = widget.hidden;
+        widget.__hxOrigComputedHeight = widget.computedHeight;
+        widget.__hxOrigOptionsHidden = widget.options?.hidden;
+        widget.__hxOrigOptionsCanvasOnly = widget.options?.canvasOnly;
     }
     widget.hidden = true;
     if (widget.inputEl) widget.inputEl.style.display = "none";
@@ -74,30 +74,30 @@ function hideConditionalWidget(widget) {
 function showConditionalWidget(widget) {
     if (!widget) return false;
     if (widget.type !== "hidden") return false;
-    if (!Object.prototype.hasOwnProperty.call(widget, "__xbOrigType")) return false;
+    if (!Object.prototype.hasOwnProperty.call(widget, "__hxOrigType")) return false;
 
-    widget.hidden = widget.__xbOrigHidden ?? false;
+    widget.hidden = widget.__hxOrigHidden ?? false;
     if (widget.inputEl) widget.inputEl.style.display = "";
     if (widget.element) widget.element.style.display = "";
-    widget.type = widget.__xbOrigType || "INT";
-    if (widget.__xbOrigComputeSize) widget.computeSize = widget.__xbOrigComputeSize;
+    widget.type = widget.__hxOrigType || "INT";
+    if (widget.__hxOrigComputeSize) widget.computeSize = widget.__hxOrigComputeSize;
     else delete widget.computeSize;
-    widget.computedHeight = widget.__xbOrigComputedHeight;
-    setWidgetOption(widget, "hidden", widget.__xbOrigOptionsHidden ?? false);
-    setWidgetOption(widget, "canvasOnly", widget.__xbOrigOptionsCanvasOnly ?? false);
+    widget.computedHeight = widget.__hxOrigComputedHeight;
+    setWidgetOption(widget, "hidden", widget.__hxOrigOptionsHidden ?? false);
+    setWidgetOption(widget, "canvasOnly", widget.__hxOrigOptionsCanvasOnly ?? false);
     if (widget._state) {
         widget._state.hidden = widget.hidden;
         widget._state.type = widget.type;
-        if (widget.__xbOrigComputedHeight !== undefined) widget._state.computedHeight = widget.__xbOrigComputedHeight;
+        if (widget.__hxOrigComputedHeight !== undefined) widget._state.computedHeight = widget.__hxOrigComputedHeight;
         else delete widget._state.computedHeight;
     }
 
-    delete widget.__xbOrigType;
-    delete widget.__xbOrigComputeSize;
-    delete widget.__xbOrigHidden;
-    delete widget.__xbOrigComputedHeight;
-    delete widget.__xbOrigOptionsHidden;
-    delete widget.__xbOrigOptionsCanvasOnly;
+    delete widget.__hxOrigType;
+    delete widget.__hxOrigComputeSize;
+    delete widget.__hxOrigHidden;
+    delete widget.__hxOrigComputedHeight;
+    delete widget.__hxOrigOptionsHidden;
+    delete widget.__hxOrigOptionsCanvasOnly;
     return true;
 }
 

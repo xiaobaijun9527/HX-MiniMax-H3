@@ -13,7 +13,7 @@ class HX_ListDispatcher:
     """列表分发 — 按分段块切分 → 按调度类型提取 → 动态输出。"""
 
     MAX_OUTPUTS = 99
-    INPUT_IS_LIST = True  # 复刻 XB：统一以列表接收上游数据
+    INPUT_IS_LIST = True  # 复刻 HX：统一以列表接收上游数据
 
     _SECTION_MAP = {
         "H3提示词": "H3_PROMPT",
@@ -48,7 +48,7 @@ class HX_ListDispatcher:
         return ""
 
     def dispatch(self, 文本输入, 调度类型, 输出数量):
-        # INPUT_IS_LIST=True：所有参数以列表接收（复刻 XB），兼容单值
+        # INPUT_IS_LIST=True：所有参数以列表接收（复刻 HX），兼容单值
         count = int(输出数量[0]) if isinstance(输出数量, list) else int(输出数量)
         section_key = 调度类型[0] if isinstance(调度类型, list) else 调度类型
         section = self._SECTION_MAP.get(section_key, "H3_PROMPT")

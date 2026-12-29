@@ -356,7 +356,7 @@ class HX_MiniMaxSkillLoader(io.ComfyNode):
             node_id="HX_MiniMaxSkillLoader",
             display_name="HX - ✨ MiniMax-skill加载",
             category="HX/MiniMax",
-            description="读取 Z:\\AI_work\\ComfyUI\\custom_nodes\\ComfyUI-HX-MiniMax-H3\\skills\\hx 或插件自带 skills/hx 中的 .md/.txt 技能全文，输出为 STRING，连接到 XB-llama「指令推理」的 system_prompt。",
+            description="读取 Z:\\AI_work\\ComfyUI\\custom_nodes\\ComfyUI-HX-MiniMax-H3\\skills\\hx 或插件自带 skills/hx 中的 .md/.txt 技能全文，输出为 STRING，连接到 HX-llama「指令推理」的 system_prompt。",
             inputs=[
                 io.Combo.Input(
                     "skill_file",

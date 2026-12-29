@@ -1,5 +1,5 @@
 /**
- * XB MiniMax 场景调度器 — ComfyUI 前端扩展
+ * HX MiniMax 场景调度器 — ComfyUI 前端扩展
  * ============================================
  * 动态输入槽管理: 接入参考图后自动扩展空槽位
  *   根据上游节点名称自动分类: 角色/背景/道具
@@ -99,8 +99,8 @@ app.registerExtension({
 // ── instance patching ──────────────────────────────────────────────────
 
 function patchInstance(self) {
-    if (self.__xb_mmd) return;
-    self.__xb_mmd = true;
+    if (self.__hx_mmd) return;
+    self.__hx_mmd = true;
 
     // 确保至少一个动态 IMAGE 输入
     const hasDynamic = (self.inputs || []).some(inp => inp.type === "IMAGE");
@@ -148,12 +148,12 @@ function patchInstance(self) {
     };
 
     self.scheduleStabilize = function (ms = 80) {
-        if (this._xbSched) return;
-        this._xbSched = true;
-        if (this._xbTimer) clearTimeout(this._xbTimer);
-        this._xbTimer = setTimeout(() => {
-            this._xbSched = false;
-            this._xbTimer = null;
+        if (this._hxSched) return;
+        this._hxSched = true;
+        if (this._hxTimer) clearTimeout(this._hxTimer);
+        this._hxTimer = setTimeout(() => {
+            this._hxSched = false;
+            this._hxTimer = null;
             this.stabilizeInputsOutputs?.();
             this.graph?.setDirtyCanvas?.(true, true);
         }, ms);

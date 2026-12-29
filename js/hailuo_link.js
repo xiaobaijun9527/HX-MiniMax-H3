@@ -1,7 +1,7 @@
 /**
- * HX 海螺H3视频参数 ↔ 剧本与镜头处理器 — 时长联动（XB 同款稳健版）
+ * HX 海螺H3视频参数 ↔ 剧本与镜头处理器 — 时长联动（HX 同款稳健版）
  * ====================================================================
- * 复刻 XB_ToolBox 的 xb_minimax_hailuo_link.js 机制：
+ * 复刻 HX_ToolBox 的 hx_minimax_hailuo_link.js 机制：
  *   1) 300ms 轮询，首轮即对齐（last 缓存初始 null）
  *   2) 值相等才写（!== 判断）——阻止来回跳的第一道闸
  *   3) 100ms 防抖窗口（_hx_linked_sync + setTimeout）——覆盖反射期

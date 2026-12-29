@@ -7,9 +7,9 @@ dependencies = []
 requires-python = ">=3.10"
 
 [project.urls]
-Repository = "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3"
-Homepage = "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3"
-Documentation = "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3#readme"
+Repository = "https://github.com/xiaobaijun9527/HX-MiniMax-H3"
+Homepage = "https://github.com/xiaobaijun9527/HX-MiniMax-H3"
+Documentation = "https://github.com/xiaobaijun9527/HX-MiniMax-H3#readme"
 
 [tool.comfy]
 PublisherId = "xiaobaijun9527"

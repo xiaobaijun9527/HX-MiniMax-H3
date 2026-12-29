@@ -1,7 +1,7 @@
 """HX MiniMax — Llama 后端支撑（模型加载存储 + GPU 检测）
 
-从 XB_ToolBox 的 nodes_llama.py 抽取，供「模型加载器 Pro」与「编剧链」独立使用，
-不依赖 XB_ToolBox。两个包的 LLAMA_CPP_STORAGE 相互独立，互不干扰。
+从 HX_ToolBox 的 nodes_llama.py 抽取，供「模型加载器 Pro」与「编剧链」独立使用，
+不依赖 HX_ToolBox。两个包的 LLAMA_CPP_STORAGE 相互独立，互不干扰。
 """
 
 import os

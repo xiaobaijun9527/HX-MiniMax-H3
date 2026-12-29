@@ -3,7 +3,7 @@
 漫剧创作链的前半段：
   剧本编剧 → 分段词生成器 → （story_nodes.py 的分段处理中心/调度）
 
-依赖 llama_backend.py 的 LLAMA_CPP_STORAGE，与 XB_ToolBox 完全解耦。
+依赖 llama_backend.py 的 LLAMA_CPP_STORAGE，与 HX_ToolBox 完全解耦。
 """
 
 import os

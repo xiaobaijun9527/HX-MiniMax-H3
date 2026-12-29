@@ -5633,8 +5633,8 @@ function renderHelpPanel(c) {
         return a;
     };
     repoRow.append(
-        mkRepo("🧰 桓信工具箱（XB_ToolBox）", "https://github.com/xiaobaijun9527/XB_ToolBox"),
-        mkRepo("🎬 ComfyUI-HX-MiniMax-H3", "https://github.com/xiaobaijun9527/ComfyUI-HX-MiniMax-H3"),
+        mkRepo("🧰 桓信工具箱（HX_ToolBox）", "https://github.com/xiaobaijun9527/HX_ToolBox"),
+        mkRepo("🎬 ComfyUI-HX-MiniMax-H3", "https://github.com/xiaobaijun9527/HX-MiniMax-H3"),
     );
     qrWrap.append(repoRow);
 
@@ -5642,14 +5642,14 @@ function renderHelpPanel(c) {
     qrWrap.append(el("div", "font-size:13px;font-weight:600;color:var(--fg-color,var(--jz-text-strong));margin:16px 0 6px;", "模型与工作流下载"));
     const dlRow = el("div", "display:flex;gap:10px;flex-wrap:wrap;");
     dlRow.append(
-        mkRepo("🟢桓信的模型总仓库", "https://pan.quark.cn/s/6ec0a5f56d08"),
-        mkRepo("🟢桓信的工作流仓库", "https://pan.quark.cn/s/65b5abcb7879"),
+        mkRepo("🟢桓信的模型总仓库", "https://pan.quark.cn/s/679fe349b23a"),
+        mkRepo("🟢桓信的工作流仓库", "https://pan.quark.cn/s/ccbc91bde88d"),
     );
     qrWrap.append(dlRow);
 
     // 联系与交流
     qrWrap.append(el("div", "font-size:13px;font-weight:600;color:var(--fg-color,var(--jz-text-strong));margin:16px 0 6px;", "📮 联系与交流"));
-    const bili = mkRepo("B站主页：space.bilibili.com/302329373", "https://space.bilibili.com/302329373");
+    const bili = mkRepo("官网：www.hxsaa.com", "https://www.hxsaa.com/");
     bili.style.background = "#2a3a5a";
     qrWrap.append(bili);
     const qqRow = el("div", "display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--descrip-text,var(--jz-text-dim));line-height:1.8;margin-top:4px;");

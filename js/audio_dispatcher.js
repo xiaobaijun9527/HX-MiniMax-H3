@@ -1,5 +1,5 @@
 /**
- * XB MiniMax 音频调度器 — 照抄SceneDispatcher模式
+ * HX MiniMax 音频调度器 — 照抄SceneDispatcher模式
  */
 import { app } from "../../scripts/app.js";
 
@@ -46,8 +46,8 @@ app.registerExtension({
 });
 
 function patchInstance(self) {
-    if (self.__xb_amd) return;
-    self.__xb_amd = true;
+    if (self.__hx_amd) return;
+    self.__hx_amd = true;
 
     const hasDynamic = (self.inputs || []).some(inp => inp.type === "AUDIO");
     if (!hasDynamic) self.addInput("*", "AUDIO");
@@ -93,12 +93,12 @@ function patchInstance(self) {
     };
 
     self.scheduleStabilize = function (ms = 80) {
-        if (this._xbSched) return;
-        this._xbSched = true;
-        if (this._xbTimer) clearTimeout(this._xbTimer);
-        this._xbTimer = setTimeout(() => {
-            this._xbSched = false;
-            this._xbTimer = null;
+        if (this._hxSched) return;
+        this._hxSched = true;
+        if (this._hxTimer) clearTimeout(this._hxTimer);
+        this._hxTimer = setTimeout(() => {
+            this._hxSched = false;
+            this._hxTimer = null;
             this.stabilizeInputsOutputs?.();
             this.graph?.setDirtyCanvas?.(true, true);
         }, ms);
